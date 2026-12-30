@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Homes for a Better Lifestyle</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/streetview.css">
+<link rel="preload" as="image" href="images/Hero.png">
+</head>
+<body>
+<svg hidden>
+ <symbol id="cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 10v10h12V10M10 20v-6h4v6"/></symbol>
+ <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 10-6 15-15 15zM5 19l9-9"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+ <a class="logo" href="#home" aria-label="Home"><svg class="icon"><use href="#home"/></svg></a>
+ <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+ <nav id="menu" aria-label="Main">
+  <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#amenities">Amenities</a><a href="#floors">Floor Plans</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+  <button class="btn gold" data-soon="Visit booking coming soon"><svg class="icon"><use href="#cal"/></svg>Book a Visit</button>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="copy">
+  <p class="kicker">PREMIUM RESIDENTIAL LIVING</p>
+  <h1>Modern Homes for a <em>Better Lifestyle</em></h1>
+  <p class="lead">Thoughtfully designed residences with modern amenities, prime location and a peaceful environment.</p>
+  <ul class="features">
+   <li><svg class="icon"><use href="#home"/></svg>Spacious Apartments</li>
+   <li><svg class="icon"><use href="#leaf"/></svg>Modern Amenities</li>
+   <li><svg class="icon"><use href="#pin"/></svg>Prime Location</li>
+  </ul>
+  <div class="actions">
+   <a class="btn gold" href="#floors" id="explore">Explore Floor Plans<svg class="icon"><use href="#arrow"/></svg></a>
+   <button class="btn line" data-soon="Video coming soon"><svg class="icon"><use href="#play"/></svg>Watch Video</button>
+  </div>
+ </div>
+
+ <div class="stage">
+  <!-- Image, cut-out and floor areas share one coordinate system, so they stay aligned at every size -->
+  <svg class="building" viewBox="330 20 896 1000" role="group" aria-label="Five-floor residential building. Select a floor.">
+   <defs><clipPath id="cut"><polygon points="368,51 664,51 664,30 909,30 909,49 1200,49 1200,72 1196,74 1196,113 1206,113 1215,831 1204,833 1204,968 1209,972 1209,1008 932,1008 932,1012 641,1012 641,1008 344,1008 344,972 348,968 348,833 340,831 355,113 369,113 369,73 368,69"/></clipPath></defs>
+   <image href="images/Building View.png" width="1536" height="1024" clip-path="url(#cut)"/>
+   <g class="floors">
+    <polygon data-floor="5" points="355,165 1206,165 1208,327 353,327"/>
+    <polygon data-floor="4" points="353,327 1208,327 1210,487 350,487"/>
+    <polygon data-floor="3" points="350,487 1210,487 1212,645 348,645"/>
+    <polygon data-floor="2" points="348,645 1212,645 1215,831 340,831"/>
+    <polygon data-floor="1" points="348,831 1204,831 1209,1008 344,1008"/>
+   </g>
+  </svg>
+  <p class="hint">Select a floor to view its plan</p>
+ </div>
+ <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <p>Designed &amp; Developed by <strong>Prajwal Shendge</strong></p>
+  <div>
+    <a href="https://www.instagram.com/YOUR_USERNAME" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M8 3h8a5 5 0 015 5v8a5 5 0 01-5 5H8a5 5 0 01-5-5V8a5 5 0 015-5zM12 8a4 4 0 100 8 4 4 0 000-8zM17.5 6.5h.01"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/YOUR_PROFILE" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M5 10v10M5 5v.01M10 20V10M10 14a4 4 0 018 0v6"/></svg>
+    </a>
+    <a href="mailto:YOUR_EMAIL@example.com" aria-label="Email">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>
+    </a>
+  </div>
+</footer>
+
+<div class="tip" role="tooltip" hidden></div>
+<!-- Floor plan that comes out of the building -->
+<dialog id="viewer" aria-labelledby="planTitle">
+ <div class="shade"></div>
+ <div class="card">
+  <div class="card-head"><div><small>Explore the residence</small><h2 id="planTitle"></h2></div><div class="switch" role="group" aria-label="Choose floor"></div><button class="close" aria-label="Close floor plan">&times;</button></div>
+  <div class="planbox"><img id="plan" alt=""><div id="spots"></div></div>
+  <div class="foot"><button id="start">▶ Start walkthrough</button><div class="rooms" id="chips"></div></div>
+  <svg class="ghost" preserveAspectRatio="none" aria-hidden="true"><image href="images/Building View.png" width="1536" height="1024"/></svg>
+ </div>
+ <div class="tour" hidden>
+  <canvas tabindex="0" aria-label="Room view. Drag or use arrow keys to look around, plus and minus to zoom."></canvas>
+  <canvas id="fade" aria-hidden="true" hidden></canvas>
+  <div class="tour-top">
+   <button id="back">‹ Floor plan</button>
+   <p><strong id="roomName"></strong><small id="mode"></small></p>
+   <button class="tx" aria-label="Close tour">&times;</button>
+  </div>
+  <button class="map" aria-label="Back to floor plan"><img id="mapImg" alt=""><i id="me"></i></button>
+  <div class="tour-bottom">
+   <p class="go">Walk to</p>
+   <div id="walk"></div>
+   <div class="tools"><button id="zoomOut" aria-label="Zoom out">−</button><button id="auto" aria-pressed="false">▶ Guided walk</button><button id="zoomIn" aria-label="Zoom in">+</button></div>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="note" aria-labelledby="noteText">
+ <p id="noteText"></p>
+ <form method="dialog"><button class="btn gold">Close</button></form>
+</dialog>
+
+<script>
+/* ===== YOUR IMAGES, FLOOR BY FLOOR =====
+   plan  = flat top view of that floor
+   rooms = ['Name', 'image', [left, top, width, height], ...]
+   The numbers are clickable areas in % of the plan image. One room can have several areas.
+   A missing image shows a demo until you add it. */
+const FLOORS = {
+  // ---------- FLOOR 1 ----------
+  1: {
+    plan: 'images/floor/1st Floor/Flat View.png',
+    rooms: [
+      ['Living Room', 'images/floor/1st Floor/Living Room.png', [55.3, 51.8, 22.8, 26.3]],
+      ['Dining Room', 'images/floor/1st Floor/Dining Room.png', [41, 39.6, 11.4, 17]],
+      ['Kitchen', 'images/floor/1st Floor/Kitchen.png', [43.8, 8.8, 21.6, 25.4]],
+      ['Bedroom', 'images/floor/1st Floor/Bedroom.png', [8.1, 56.6, 26.4, 30.8], [17.4, 8.6, 22.3, 22.7], [16.3, 33.2, 18.1, 22.3]],
+      ['Bathroom', 'images/floor/1st Floor/Bathroom.png', [36, 71.8, 10.2, 15.1], [7, 8.6, 10.1, 22.7], [10.4, 33.2, 5.6, 18]],
+      ['Balcony', 'images/floor/1st Floor/Balcony.png', [47.9, 80, 31.2, 14.7]]
+    ]
+  },
+
+  // ---------- FLOOR 2 ----------
+  2: {
+    plan: 'images/floor/2nd Floor/Flat View.png',
+    rooms: [
+      ['Living Room', 'images/floor/2nd Floor/Living Room.png', [55.3, 51.8, 22.8, 26.3]],
+      ['Dining Room', 'images/floor/2nd Floor/Dining Room.png', [41, 39.6, 11.4, 17]],
+      ['Kitchen', 'images/floor/2nd Floor/Kitchen.png', [43.8, 8.8, 21.6, 25.4]],
+      ['Bedroom', 'images/floor/2nd Floor/Bedroom.png', [8.1, 56.6, 26.4, 30.8], [17.4, 8.6, 22.3, 22.7], [16.3, 33.2, 18.1, 22.3]],
+      ['Bathroom', 'images/floor/2nd Floor/Bathroom.png', [36, 71.8, 10.2, 15.1], [7, 8.6, 10.1, 22.7], [10.4, 33.2, 5.6, 18]],
+      ['Balcony', 'images/floor/2nd Floor/Balcony.png', [47.9, 80, 31.2, 14.7]]
+    ]
+  },
+
+  // ---------- FLOOR 3 ----------
+  3: {
+    plan: 'images/floor/3rd Floor/Flat View.png',
+    rooms: [
+      ['Living Room', 'images/floor/3rd Floor/Living Room.png', [55.3, 51.8, 22.8, 26.3]],
+      ['Dining Room', 'images/floor/3rd Floor/Dining Room.png', [41, 39.6, 11.4, 17]],
+      ['Kitchen', 'images/floor/3rd Floor/Kitchen.png', [43.8, 8.8, 21.6, 25.4]],
+      ['Bedroom', 'images/floor/3rd Floor/Bedroom.png', [8.1, 56.6, 26.4, 30.8], [17.4, 8.6, 22.3, 22.7], [16.3, 33.2, 18.1, 22.3]],
+      ['Bathroom', 'images/floor/3rd Floor/Bathroom.png', [36, 71.8, 10.2, 15.1], [7, 8.6, 10.1, 22.7], [10.4, 33.2, 5.6, 18]],
+      ['Balcony', 'images/floor/3rd Floor/Balcony.png', [47.9, 80, 31.2, 14.7]]
+    ]
+  },
+
+  // ---------- FLOOR 4 ----------
+  4: {
+    plan: 'images/floor/4th Floor/Flat View.png',
+    rooms: [
+      ['Living Room', 'images/floor/4th Floor/Living Room.png', [55.3, 51.8, 22.8, 26.3]],
+      ['Dining Room', 'images/floor/4th Floor/Dining Room.png', [41, 39.6, 11.4, 17]],
+      ['Kitchen', 'images/floor/4th Floor/Kitchen.png', [43.8, 8.8, 21.6, 25.4]],
+      ['Bedroom', 'images/floor/4th Floor/Bedroom.png', [8.1, 56.6, 26.4, 30.8], [17.4, 8.6, 22.3, 22.7], [16.3, 33.2, 18.1, 22.3]],
+      ['Bathroom', 'images/floor/4th Floor/Bathroom.png', [36, 71.8, 10.2, 15.1], [7, 8.6, 10.1, 22.7], [10.4, 33.2, 5.6, 18]],
+      ['Balcony', 'images/floor/4th Floor/Balcony.png', [47.9, 80, 31.2, 14.7]]
+    ]
+  },
+
+  // ---------- FLOOR 5 ----------
+  5: {
+    plan: 'images/floor/5th Floor/Flat View.png',
+    rooms: [
+      ['Living Room', 'images/floor/5th Floor/Living Room.png', [55.3, 51.8, 22.8, 26.3]],
+      ['Dining Room', 'images/floor/5th Floor/Dining Room.png', [41, 39.6, 11.4, 17]],
+      ['Kitchen', 'images/floor/5th Floor/Kitchen.png', [43.8, 8.8, 21.6, 25.4]],
+      ['Bedroom', 'images/floor/5th Floor/Bedroom.png', [8.1, 56.6, 26.4, 30.8], [17.4, 8.6, 22.3, 22.7], [16.3, 33.2, 18.1, 22.3]],
+      ['Bathroom', 'images/floor/5th Floor/Bathroom.png', [36, 71.8, 10.2, 15.1], [7, 8.6, 10.1, 22.7], [10.4, 33.2, 5.6, 18]],
+      ['Balcony', 'images/floor/5th Floor/Balcony.png', [47.9, 80, 31.2, 14.7]]
+    ]
+  }
+};
+const DEFAULT_FLOOR = 5; // opened by "Explore Floor Plans" and the "Floor Plans" link
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const nav = $('#nav'), burger = $('.burger'), tip = $('.tip');
+const viewer = $('#viewer'), card = $('.card'), shade = $('.shade'), ghost = $('.ghost'), plan = $('#plan');
+const floorEl = n => $('.floors [data-floor="' + n + '"]');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let current = null, closing = false;
+
+// Used only while a floor's plan image is missing (matches the demo drawing)
+const DEMO_ROOMS = [
+  ['Living Room', '', [38.3, 65, 55, 25]], ['Kitchen', '', [38.3, 10, 30, 35]],
+  ['Bedroom', '', [6.7, 10, 31.6, 35], [6.7, 60, 31.6, 30]], ['Bathroom', '', [68.3, 10, 25, 35]]
+];
+let rooms = []; // rooms of the floor on screen
+
+/* ===== HOW THE FLAT CONNECTS (edit if a floor is laid out differently) ===== */
+const LINKS = {
+  'Living Room': ['Balcony', 'Dining Room'],
+  'Dining Room': ['Living Room', 'Kitchen', 'Bedroom', 'Bathroom'],
+  'Kitchen': ['Dining Room'],
+  'Bedroom': ['Dining Room', 'Bathroom'],
+  'Bathroom': ['Bedroom', 'Dining Room'],
+  'Balcony': ['Living Room']
+};
+const ROUTE = ['Living Room', 'Balcony', 'Dining Room', 'Kitchen', 'Bedroom', 'Bathroom']; // guided walk order
+const HALL = [37, 55]; // walking point on the plan (%) on the way to bedrooms and bathrooms
+
+function demoPlan(n) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" font-family="sans-serif" text-anchor="middle">
+  <rect width="1200" height="800" fill="#f3efe8"/>
+  <g fill="#fff" stroke="#102B46" stroke-width="10"><path d="M80 80h1040v640H80z"/><path fill="none" d="M460 80v640M80 400h380M820 80v360h300M460 520h660"/></g>
+  <g fill="#102B46" font-size="30"><text x="270" y="250">Bedroom</text><text x="270" y="570">Bedroom</text><text x="640" y="270">Kitchen / Dining</text><text x="970" y="270">Bathroom</text><text x="790" y="630">Living Room</text></g>
+  <rect x="370" y="368" width="460" height="100" rx="8" fill="#102B46"/>
+  <text x="600" y="412" fill="#E9B95F" font-size="34">DEMO PLAN · FLOOR ${n}</text>
+  <text x="600" y="448" fill="#fff" font-size="22">Sample layout only</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function showRooms(list) {
+  rooms = list;
+  $('#spots').replaceChildren(...list.flatMap(([name, , ...areas], i) => areas.map(([x, y, w, ht]) => {
+    const b = makeButton('', () => openRoom(i));
+    b.setAttribute('aria-label', 'Enter ' + name);
+    b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${ht}%`;
+    b.innerHTML = `<span>${name}</span>`;
+    return b;
+  })));
+  $('#chips').replaceChildren(...list.map((r, i) => makeButton(r[0], () => openRoom(i))));
+  $('#start').hidden = !list.length;
+}
+
+function setFloor(n) {
+  if (current) floorEl(current).classList.remove('on');
+  current = n;
+  floorEl(n).classList.add('on');
+  $('#planTitle').textContent = 'Floor ' + n;
+  showRooms(FLOORS[n].rooms);
+  plan.onerror = () => {
+    plan.onerror = null;
+    plan.src = demoPlan(n);
+    $('#planTitle').textContent = 'Floor ' + n + ' (demo)';
+    showRooms(DEMO_ROOMS);
+    $('#mapImg').src = plan.src;
+  };
+  plan.src = FLOORS[n].plan;
+  plan.alt = 'Floor plan of floor ' + n + '. Select a room.';
+  const b = floorEl(n).getBBox();
+  ghost.setAttribute('viewBox', [b.x, b.y, b.width, b.height].join(' '));
+  $$('.switch button').forEach(x => x.setAttribute('aria-pressed', x.textContent == n));
+}
+
+// Final position: centre of the screen, as large as the screen allows
+function placeCard() {
+  const vw = document.documentElement.clientWidth, vh = innerHeight;
+  const ratio = plan.naturalWidth / plan.naturalHeight || 1.5;
+  const widest = Math.min(1300, vw * .96);
+  card.style.width = widest + 'px';
+  const extra = card.offsetHeight - plan.offsetHeight; // title, room buttons, padding
+  const fitted = (vh - 16 - extra) * ratio + 28;
+  const w = Math.max(Math.min(widest, 340), Math.min(widest, fitted));
+  card.style.width = w + 'px';
+  card.style.left = (vw - w) / 2 + 'px';
+  card.style.top = Math.max(8, (vh - card.offsetHeight) / 2) + 'px';
+}
+
+// Transform that makes the card sit exactly on the selected floor
+function onFloor() {
+  const f = floorEl(current).getBoundingClientRect(), c = card.getBoundingClientRect();
+  return `translate(${f.x - c.x}px, ${f.y - c.y}px) scale(${f.width / c.width}, ${f.height / c.height})`;
+}
+
+function fly(out) {
+  const time = reduced.matches ? 1 : out ? 900 : 650;
+  const opt = { duration: time, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'both' };
+  [card, shade, ghost].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  const from = onFloor();
+  const lift = `${from} translateY(-4%) scale(1.07)`; // the floor first pulls forward
+  const frames = [{ transform: from }, { transform: lift, offset: .2 }, { transform: 'none' }];
+  const fade = [{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0, offset: .75 }, { opacity: 0 }];
+  if (!out) { frames.reverse(); frames[1].offset = .8; fade.reverse(); fade[1].offset = .25; fade[2].offset = .7; }
+  shade.animate({ opacity: out ? [0, 1] : [1, 0] }, opt);
+  ghost.animate(fade, opt);
+  return card.animate(frames, opt);
+}
+
+function openFloor(n) {
+  if (viewer.open) return;
+  tip.hidden = true;
+  setMenu(false);
+  viewer.showModal();
+  setFloor(n);
+  placeCard();
+  fly(true).onfinish = () => { if (!closing) placeCard(); };
+}
+
+function closeFloor() {
+  if (!viewer.open || closing) return;
+  closing = true;
+  fly(false).onfinish = () => viewer.close();
+}
+
+viewer.addEventListener('close', () => {
+  closeTour();
+  floorEl(current).classList.remove('on');
+  closing = false;
+  tip.hidden = true;
+});
+viewer.addEventListener('cancel', e => { e.preventDefault(); tour.hidden ? closeFloor() : closeTour(); }); // Escape
+shade.addEventListener('click', closeFloor);
+$('.close').addEventListener('click', closeFloor);
+addEventListener('resize', () => { if (viewer.open) { card.getAnimations().forEach(a => a.finish()); if (viewer.open && !closing) placeCard(); } });
+
+[1, 2, 3, 4, 5].forEach(n => {
+  const b = document.createElement('button');
+  b.textContent = n;
+  b.setAttribute('aria-label', 'Floor ' + n);
+  b.onclick = () => {
+    if (closing || n === current) return;
+    setFloor(n);
+    placeCard();
+    if (!reduced.matches) plan.animate({ opacity: [0, 1], transform: ['scale(.96)', 'none'] }, 350);
+  };
+  $('.switch').append(b);
+});
+
+/* ===== ROOM TOUR (drawn on canvas, so it also works when index.html is opened directly) ===== */
+function makeButton(text, action) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = text; b.onclick = action;
+  return b;
+}
+const tour = $('.tour'), canvas = $('.tour canvas'), ctx = canvas.getContext('2d'), autoBtn = $('#auto');
+const view = { img: null, pano: false, x: 0, y: 0, zoom: 1, dir: 1 };
+let room = 0, spin = false, auto = false, timer = 0, frame = 0, dirty = true;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// Sample 360° room, used until the real image exists
+function demoRoom(name) {
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = 2048; c.height = 1024;
+  [['#e9e3d8', 0, 300], ['#cdbfa9', 300, 440], ['#7b5b41', 740, 284]].forEach(([col, y, h]) => { g.fillStyle = col; g.fillRect(0, y, 2048, h); });
+  g.textAlign = 'center';
+  for (let i = 0; i < 4; i++) {
+    const x = i * 512 + 256;
+    g.fillStyle = '#102B46'; g.fillRect(x - 130, 370, 260, 250);
+    g.fillStyle = '#9fc4e8'; g.fillRect(x - 118, 382, 236, 226);
+    g.fillStyle = '#8d7c65'; g.fillRect(i * 512, 300, 6, 440);
+    g.fillStyle = '#102B46'; g.font = 'bold 34px sans-serif'; g.fillText(name, x, 670);
+    g.font = '22px sans-serif'; g.fillText('DEMO VIEW ' + (i + 1), x, 710);
+  }
+  return c;
+}
+
+const fade = $('#fade'), me = $('#me');
+
+// Step forward: the old view rushes past while the new one comes closer
+function stepIn() {
+  if (reduced.matches) { fade.hidden = true; return; }
+  const opt = { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' };
+  canvas.animate({ transform: ['scale(1.18)', 'none'] }, opt);
+  if (!fade.hidden) fade.animate({ transform: ['none', 'translateY(1.5%) scale(1.7)'], opacity: [1, 0] }, { ...opt, fill: 'forwards' }).onfinish = () => fade.hidden = true;
+}
+
+function setImage(img) {
+  view.img = img;
+  view.pano = Math.abs(img.width / img.height - 2) < .06;
+  view.x = view.pano ? (img.getContext ? Math.PI / 4 : 0) : .5; view.y = view.pano ? 0 : .5; view.zoom = 1;
+  $('#mode').textContent = (view.pano ? '360° view' : 'Room view') + (img.getContext ? ' (demo)' : '') + ' · drag to look around';
+  dirty = true;
+  stepIn();
+}
+
+// Centre of a room's first clickable area, in % of the plan
+const spot = r => [r[2][0] + r[2][2] / 2, r[2][1] + r[2][3] / 2];
+
+function moveOnMap(from, to) {
+  const path = from && /Bed|Bath/.test(from[0] + to[0]) ? [spot(from), HALL, spot(to)] : [spot(from || to), spot(to)];
+  const frames = path.map(([x, y]) => ({ left: x + '%', top: y + '%' }));
+  me.getAnimations().forEach(a => a.cancel());
+  Object.assign(me.style, frames[frames.length - 1]);
+  if (!reduced.matches) me.animate(frames, { duration: 900, easing: 'ease-in-out' });
+}
+
+function showExits(name) {
+  let exits = (LINKS[name] || []).map(n => rooms.findIndex(r => r[0] === n)).filter(i => i >= 0);
+  if (!exits.length) exits = rooms.map((r, i) => i).filter(i => i !== room);
+  $('#walk').replaceChildren(...exits.map(i => makeButton(rooms[i][0], () => { setAuto(false); openRoom(i); })));
+}
+
+function nextOnRoute() {
+  const order = [...ROUTE.filter(n => rooms.some(r => r[0] === n)), ...rooms.map(r => r[0]).filter(n => !ROUTE.includes(n))];
+  return rooms.findIndex(r => r[0] === order[(order.indexOf(rooms[room][0]) + 1) % order.length]);
+}
+
+function openRoom(i) {
+  const walking = !tour.hidden, from = walking ? rooms[room] : null;
+  room = i;
+  const [name, src] = rooms[room], wanted = room, floor = current;
+  fade.getAnimations().forEach(a => a.cancel());
+  if (walking && view.img) { // keep the current view on screen until the next one is ready
+    fade.width = canvas.width; fade.height = canvas.height;
+    fade.getContext('2d').drawImage(canvas, 0, 0);
+    fade.hidden = false;
+  }
+  if (!walking) {
+    fade.hidden = true; spin = !reduced.matches; tour.hidden = false; card.inert = true;
+    $('#mapImg').src = plan.src;
+    frame = requestAnimationFrame(render); canvas.focus();
+  }
+  spin = !reduced.matches;
+  $('#roomName').textContent = name;
+  $('#mode').textContent = 'Walking…';
+  showExits(name);
+  moveOnMap(from, rooms[room]);
+  view.img = null; dirty = true;
+  const stale = () => wanted !== room || floor !== current || tour.hidden;
+  if (!src) return setImage(demoRoom(name));
+  const img = new Image();
+  img.onload = () => stale() || setImage(img);
+  img.onerror = () => stale() || setImage(demoRoom(name));
+  img.src = src;
+}
+
+function setAuto(on) {
+  auto = on; clearInterval(timer);
+  if (on) { spin = true; timer = setInterval(() => openRoom(nextOnRoute()), 7000); }
+  autoBtn.textContent = on ? '❚❚ Pause walk' : '▶ Guided walk';
+  autoBtn.setAttribute('aria-pressed', on);
+}
+function closeTour() {
+  setAuto(false);
+  cancelAnimationFrame(frame);
+  fade.getAnimations().forEach(a => a.cancel()); fade.hidden = true;
+  tour.hidden = true; card.inert = false;
+}
+
+function look(dx, dy) { // movement in screen pixels
+  const k = view.pano ? 1.6 / (canvas.clientWidth * view.zoom) : 1 / (canvas.clientWidth * view.zoom);
+  if (view.pano) { view.x -= dx * k; view.y = clamp(view.y - dy * k, -.5, .5); }
+  else { view.x = clamp(view.x - dx * k, 0, 1); view.y = clamp(view.y - dy * k, 0, 1); }
+  dirty = true;
+}
+const zoomBy = f => { view.zoom = clamp(view.zoom * f, 1, 2.5); dirty = true; };
+function userTakesOver() { spin = false; if (auto) setAuto(false); }
+
+function render() {
+  frame = requestAnimationFrame(render);
+  const w = canvas.clientWidth, h = canvas.clientHeight, img = view.img;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; dirty = true; }
+  if (spin && img) {
+    if (view.pano) view.x += .0018;
+    else view.zoom = Math.min(1.16, view.zoom + .0004); // slowly walk into the room
+    dirty = true;
+  }
+  if (!dirty) return;
+  dirty = false;
+  ctx.clearRect(0, 0, w, h);
+  if (!img) return;
+  const W = img.width, H = img.height;
+  if (!view.pano) {
+    const s = Math.max(w / W, h / H) * view.zoom;
+    ctx.drawImage(img, -(W * s - w) * view.x, -(H * s - h) * view.y, W * s, H * s);
+    return;
+  }
+  // 360°: perspective projection of the panorama, column by column
+  const f = Math.hypot(w, h) / 2 / Math.tan(.9) * view.zoom;
+  const shift = Math.tan(view.y) * f, step = 4, bands = 12;
+  const sw = Math.max(1, W * step / f / (2 * Math.PI));
+  for (let x = 0; x < w; x += step) {
+    const dx = x + step / 2 - w / 2, r = Math.hypot(dx, f);
+    const turn = (view.x + Math.atan(dx / f)) / (2 * Math.PI);
+    const sx = Math.min(W - sw, (turn - Math.floor(turn)) * W);
+    const srcY = y => (Math.atan((y - h / 2 + shift) / r) / Math.PI + .5) * H;
+    for (let i = 0; i < bands; i++) {
+      const y0 = h * i / bands, y1 = h * (i + 1) / bands, s0 = srcY(y0);
+      ctx.drawImage(img, sx, s0, sw, srcY(y1) - s0, x, y0, step + .5, y1 - y0 + 1);
+    }
+  }
+}
+
+const pointers = new Map();
+canvas.addEventListener('pointerdown', e => { userTakesOver(); canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, e); });
+canvas.addEventListener('pointermove', e => {
+  const old = pointers.get(e.pointerId);
+  if (!old) return;
+  const other = [...pointers.values()].find(p => p.pointerId !== e.pointerId);
+  if (other) { // pinch to zoom
+    const before = Math.hypot(old.clientX - other.clientX, old.clientY - other.clientY);
+    if (before) zoomBy(Math.hypot(e.clientX - other.clientX, e.clientY - other.clientY) / before);
+  } else look(e.clientX - old.clientX, e.clientY - old.clientY);
+  pointers.set(e.pointerId, e);
+});
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => canvas.addEventListener(t, e => pointers.delete(e.pointerId)));
+canvas.addEventListener('wheel', e => { e.preventDefault(); userTakesOver(); zoomBy(e.deltaY < 0 ? 1.08 : .92); }, { passive: false });
+canvas.addEventListener('keydown', e => {
+  const move = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key];
+  if (move) { e.preventDefault(); userTakesOver(); look(...move); }
+  if (e.key === '+' || e.key === '=') zoomBy(1.15);
+  if (e.key === '-') zoomBy(.87);
+});
+$('#back').onclick = closeTour;
+$('.tx').onclick = () => { closeTour(); closeFloor(); };
+$('.map').onclick = closeTour;
+$('#start').onclick = () => {
+  openRoom(Math.max(0, rooms.findIndex(r => r[0] === ROUTE[0])));
+  setAuto(true);
+};
+autoBtn.onclick = () => setAuto(!auto);
+$('#zoomIn').onclick = () => zoomBy(1.2);
+$('#zoomOut').onclick = () => zoomBy(.83);
+plan.addEventListener('load', () => { if (viewer.open && !closing && !card.getAnimations().some(a => a.playState === 'running')) placeCard(); });
+
+function showTip(el, x, y) {
+  tip.textContent = 'Floor ' + el.dataset.floor;
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+  tip.hidden = false;
+}
+$$('.floors polygon').forEach(p => {
+  const n = Number(p.dataset.floor);
+  p.setAttribute('tabindex', '0');
+  p.setAttribute('role', 'button');
+  p.setAttribute('aria-label', 'View plan of floor ' + n);
+  p.addEventListener('pointermove', e => showTip(p, e.clientX, e.clientY));
+  p.addEventListener('pointerleave', () => tip.hidden = true);
+  p.addEventListener('focus', () => { if (!p.matches(':focus-visible')) return; const r = p.getBoundingClientRect(); showTip(p, r.x + r.width / 2, r.y + r.height / 2); });
+  p.addEventListener('blur', () => tip.hidden = true);
+  p.addEventListener('click', () => openFloor(n));
+  p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFloor(n); } });
+});
+
+function showNote(text) {
+  setMenu(false);
+  $('#noteText').textContent = text;
+  $('#note').showModal();
+}
+$$('[data-soon]').forEach(b => b.addEventListener('click', () => showNote(b.dataset.soon)));
+$('#note').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+$('#explore').addEventListener('click', e => { e.preventDefault(); openFloor(DEFAULT_FLOOR); });
+$$('#menu a').forEach(a => a.addEventListener('click', e => {
+  setMenu(false);
+  if (a.hash === '#floors') { e.preventDefault(); openFloor(DEFAULT_FLOOR); }
+  else if (!$(a.hash)) { e.preventDefault(); showNote(a.textContent + ' section coming soon'); }
+}));
+
+function onScroll() {
+  nav.classList.toggle('solid', scrollY > 30);
+  let id = 'home';
+  $$('main section, footer').forEach(s => { if (s.id && s.getBoundingClientRect().top < innerHeight * .4) id = s.id; });
+  $$('#menu a').forEach(a => a.classList.toggle('active', a.hash === '#' + id));
+  tip.hidden = true;
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+</script>
+<script src="js/streetview.js"></script>
+<script src="js/walk.js"></script>
+<script src="js/balcony.js"></script>
+</body>
+</html>

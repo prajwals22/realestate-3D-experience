@@ -1,0 +1,13 @@
+/* Floor arrows */
+#walk,.go{display:none!important}
+#ground{position:absolute;inset:0;pointer-events:none}
+.tour #ground button{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;background:none;border:0;padding:4px;pointer-events:auto}
+#ground i{width:58px;height:58px;background:rgba(255,255,255,.92);clip-path:polygon(50% 8%,100% 72%,82% 88%,50% 46%,18% 88%,0 72%);transition:background .2s}
+#ground span{font-size:.75rem;background:rgba(9,28,48,.85);padding:2px 10px;border-radius:12px}
+#ground button:hover i,#ground button:focus-visible i{background:var(--gold)}
+
+/* Footer */
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:28px var(--pad);background:var(--dark);color:var(--white);border-top:2px solid var(--gold)}
+.footer strong{color:var(--gold)}
+.footer nav{display:flex;flex-wrap:wrap;gap:22px}
+.footer a:hover{color:var(--gold);text-decoration:underline}
